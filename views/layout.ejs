@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WhatsApp Agent Admin</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, sans-serif; background: #f5f5f5; color: #222; line-height: 1.5; }
+    .container { max-width: 960px; margin: 0 auto; padding: 2rem 1rem; }
+    h1 { margin-bottom: 1.5rem; }
+    h2 { margin: 1.5rem 0 0.75rem; font-size: 1.1rem; }
+    a { color: #2563eb; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; }
+    .btn {
+      display: inline-block; padding: 0.5rem 1rem; background: #2563eb; color: #fff;
+      border: none; border-radius: 6px; cursor: pointer; font-size: 0.9rem; text-decoration: none;
+    }
+    .btn:hover { background: #1d4ed8; text-decoration: none; }
+    .btn-secondary { background: #6b7280; }
+    .btn-secondary:hover { background: #4b5563; }
+    .btn-success { background: #16a34a; }
+    .btn-success:hover { background: #15803d; }
+    table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+    th, td { padding: 0.75rem 1rem; text-align: left; border-bottom: 1px solid #e5e7eb; }
+    th { background: #f9fafb; font-weight: 600; font-size: 0.85rem; text-transform: uppercase; color: #6b7280; }
+    .badge { display: inline-block; padding: 0.15rem 0.5rem; border-radius: 999px; font-size: 0.75rem; font-weight: 600; }
+    .badge-active { background: #dcfce7; color: #166534; }
+    .badge-onboarding { background: #fef9c3; color: #854d0e; }
+    .badge-paused { background: #fee2e2; color: #991b1b; }
+    .empty { color: #6b7280; padding: 2rem; text-align: center; background: #fff; border-radius: 8px; }
+    .alert { padding: 0.75rem 1rem; border-radius: 6px; margin-bottom: 1rem; }
+    .alert-error { background: #fee2e2; color: #991b1b; }
+    .alert-success { background: #dcfce7; color: #166534; }
+    form label { display: block; margin-bottom: 0.25rem; font-weight: 500; font-size: 0.9rem; }
+    form input, form select, form textarea {
+      width: 100%; padding: 0.5rem 0.75rem; border: 1px solid #d1d5db;
+      border-radius: 6px; margin-bottom: 1rem; font-size: 0.95rem;
+    }
+    form textarea { min-height: 100px; font-family: inherit; }
+    .card { background: #fff; padding: 1.5rem; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); margin-bottom: 1.5rem; }
+    .actions { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 1rem; }
+    .msg-customer { background: #eff6ff; padding: 0.5rem 0.75rem; border-radius: 8px; margin-bottom: 0.5rem; }
+    .msg-agent { background: #f0fdf4; padding: 0.5rem 0.75rem; border-radius: 8px; margin-bottom: 0.5rem; }
+    .msg-meta { font-size: 0.75rem; color: #6b7280; margin-bottom: 0.25rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <%- body %>
+  </div>
+</body>
+</html>
