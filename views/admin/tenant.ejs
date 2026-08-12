@@ -1,0 +1,79 @@
+<p><a href="/admin">&larr; Back to tenants</a></p>
+
+<% if (typeof flashMessage !== 'undefined' && flashMessage) { %>
+  <div class="alert alert-<%= flashType %>"><%= flashMessage %></div>
+<% } %>
+
+<h1><%= tenant.business_name %></h1>
+<p>
+  <span class="badge badge-<%= tenant.status %>"><%= tenant.status %></span>
+  &middot; <%= tenant.business_type.replace(/_/g, ' ') %>
+  &middot; Phone ID: <code><%= tenant.whatsapp_phone_number_id %></code>
+</p>
+
+<div class="card">
+  <h2>Upload Documents</h2>
+  <p style="color: #6b7280; margin-bottom: 1rem; font-size: 0.9rem;">
+    Upload .md, .txt, .pdf, or .docx files. Re-uploading the same filename replaces old chunks.
+  </p>
+  <form method="POST" action="/admin/tenants/<%= tenant.id %>/upload" enctype="multipart/form-data">
+    <input type="file" name="file" accept=".md,.txt,.pdf,.docx" required>
+    <div class="actions">
+      <button type="submit" class="btn">Upload</button>
+    </div>
+  </form>
+</div>
+
+<div class="card">
+  <h2>Documents (<%= documents.length %>)</h2>
+  <% if (documents.length === 0) { %>
+    <p class="empty" style="padding: 1rem;">No documents uploaded yet.</p>
+  <% } else { %>
+    <table>
+      <thead>
+        <tr><th>Filename</th><th>Chunks</th><th>Uploaded</th></tr>
+      </thead>
+      <tbody>
+        <% documents.forEach(function(d) { %>
+          <tr>
+            <td><%= d.filename %></td>
+            <td><%= d.chunk_count %></td>
+            <td><%= new Date(d.uploaded_at).toLocaleString() %></td>
+          </tr>
+        <% }); %>
+      </tbody>
+    </table>
+  <% } %>
+
+  <% if (tenant.status !== 'active') { %>
+    <form method="POST" action="/admin/tenants/<%= tenant.id %>/deploy" style="margin-top: 1rem;">
+      <button type="submit" class="btn btn-success">Deploy (activate tenant)</button>
+    </form>
+  <% } %>
+</div>
+
+<div class="card">
+  <h2>Recent Conversations</h2>
+  <% if (conversations.length === 0) { %>
+    <p class="empty" style="padding: 1rem;">No conversations yet.</p>
+  <% } else { %>
+    <table>
+      <thead>
+        <tr><th>Customer</th><th>Messages</th><th>Last Activity</th></tr>
+      </thead>
+      <tbody>
+        <% conversations.forEach(function(c) { %>
+          <tr>
+            <td>
+              <a href="/admin/tenants/<%= tenant.id %>/conversations/<%= c.id %>">
+                <%= c.customer_phone %>
+              </a>
+            </td>
+            <td><%= c.message_count %></td>
+            <td><%= c.last_message_at ? new Date(c.last_message_at).toLocaleString() : '—' %></td>
+          </tr>
+        <% }); %>
+      </tbody>
+    </table>
+  <% } %>
+</div>

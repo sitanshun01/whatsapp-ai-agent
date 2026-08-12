@@ -1,0 +1,17 @@
+<p><a href="/admin/tenants/<%= tenant.id %>">&larr; Back to <%= tenant.business_name %></a></p>
+
+<h1>Conversation</h1>
+<p style="color: #6b7280; margin-bottom: 1.5rem;">Tenant: <%= tenant.business_name %></p>
+
+<div class="card">
+  <% if (messages.length === 0) { %>
+    <p class="empty">No messages in this conversation.</p>
+  <% } else { %>
+    <% messages.forEach(function(m) { %>
+      <div class="msg-<%= m.role %>">
+        <div class="msg-meta"><%= m.role %> &middot; <%= new Date(m.created_at).toLocaleString() %></div>
+        <%= m.content %>
+      </div>
+    <% }); %>
+  <% } %>
+</div>

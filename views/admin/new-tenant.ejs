@@ -1,0 +1,26 @@
+<p><a href="/admin">&larr; Back to tenants</a></p>
+<h1>New Tenant</h1>
+
+<div class="card" style="margin-top: 1rem;">
+  <form method="POST" action="/admin/tenants">
+    <label for="business_name">Business Name</label>
+    <input type="text" id="business_name" name="business_name" required placeholder="e.g. Sunny Side Bakery">
+
+    <label for="business_type">Business Type</label>
+    <select id="business_type" name="business_type" required>
+      <% businessTypes.forEach(function(type) { %>
+        <option value="<%= type %>"><%= type.replace(/_/g, ' ') %></option>
+      <% }); %>
+    </select>
+
+    <label for="whatsapp_phone_number_id">WhatsApp Phone Number ID</label>
+    <input type="text" id="whatsapp_phone_number_id" name="whatsapp_phone_number_id" required
+           placeholder="From Meta Cloud API dashboard">
+
+    <label for="system_prompt_override">System Prompt Override (optional)</label>
+    <textarea id="system_prompt_override" name="system_prompt_override"
+              placeholder="Leave blank to use the default template for the business type"></textarea>
+
+    <button type="submit" class="btn">Create Tenant</button>
+  </form>
+</div>

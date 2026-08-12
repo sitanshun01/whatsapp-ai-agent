@@ -1,0 +1,34 @@
+<div class="header">
+  <h1>WhatsApp Agent Admin</h1>
+  <a href="/admin/tenants/new" class="btn">+ New Tenant</a>
+</div>
+
+<% if (tenants.length === 0) { %>
+  <div class="empty">
+    <p>No tenants yet.</p>
+    <p style="margin-top: 1rem;"><a href="/admin/tenants/new" class="btn">Create your first tenant</a></p>
+  </div>
+<% } else { %>
+  <table>
+    <thead>
+      <tr>
+        <th>Business</th>
+        <th>Type</th>
+        <th>Phone Number ID</th>
+        <th>Status</th>
+        <th>Created</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% tenants.forEach(function(t) { %>
+        <tr>
+          <td><a href="/admin/tenants/<%= t.id %>"><%= t.business_name %></a></td>
+          <td><%= t.business_type %></td>
+          <td><code><%= t.whatsapp_phone_number_id %></code></td>
+          <td><span class="badge badge-<%= t.status %>"><%= t.status %></span></td>
+          <td><%= new Date(t.created_at).toLocaleDateString() %></td>
+        </tr>
+      <% }); %>
+    </tbody>
+  </table>
+<% } %>
